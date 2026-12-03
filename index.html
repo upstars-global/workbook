@@ -200,16 +200,16 @@ var DEPTS=[
  {n:'Департамент внутрішньої підтримки',d:'повернення до важливого після перерв і невдалих спроб.',i:'heart'}
 ];
 var CARDS=[
- ['Автономія','мати свободу вибору й впливати на те, як я виконую роботу.'],
- ['Майстерність','розвивати навички, ставати кращим у своїй справі.'],
- ['Сенс','розуміти, навіщо я це роблю і яку цінність створюю.'],
- ['Вплив','бачити, що моя робота щось змінює.'],
- ['Визнання','отримувати зворотний зв’язок і бачити, що мій внесок помічають.'],
- ['Належність','відчувати зв’язок із командою та бути її частиною.'],
- ['Безпека і стабільність','мати передбачуваність, зрозумілі правила й опору.'],
- ['Виклик','працювати над складними, цікавими задачами.'],
- ['Баланс','мати простір для роботи й інших важливих сфер життя.'],
- ['Винагорода','бачити матеріальну або іншу конкретну віддачу від своєї роботи.']
+ ['Гордість','Я пишаюся тим, як мої особисті цінності відображаються у роботі','#00b5e8'],
+ ['Порядок','Для підтримки стабільності існує достатня кількість правил та процедур','#f9bcd0'],
+ ['Статус','Мене влаштовує моє становище і люди, з якими я працюю, визнають його','#f27bae'],
+ ['Мета','Моя мета в житті відбивається в тому, що я роблю','#4a3380'],
+ ['Свобода','Моя робота та обов’язки не залежать від інших','#ef4136'],
+ ['Цікавість','У мене безліч тем для дослідження та обмірковування','#fdb515'],
+ ['Відносини','У мене добрі стосунки з людьми, з якими я працюю','#12a260'],
+ ['Майстерність','Моя робота кидає виклик моїй компетенції, але все ще в межах моїх здібностей','#5ec4ae'],
+ ['Прийняття','Люди, що оточують мене, схвалюють мене і те, що я роблю','#ede600'],
+ ['Влада','Я маю достатньо можливостей впливати на те, що відбувається навколо мене','#a2ae3b']
 ];
 /* Екрани з полями */
 var SEC={
@@ -284,7 +284,7 @@ function build(){
   out.push('<section class="screen" data-id="mot"><p class="eyebrow">Відділ мотивації та залученості</p><h2>Що зараз допомагає мені хотіти діяти?</h2>'+
    '<p class="lead">Перед тобою десять карток із можливими джерелами мотивації. Обери три, які зараз найбільше впливають на твою залученість у роботу.</p>'+
    '<span class="counter" id="cnt" aria-live="polite">Обрано 0/3</span><p class="msg" id="motMsg" aria-live="polite"></p>'+
-   '<div class="cards">'+CARDS.map(function(c,i){return '<button class="card" type="button" data-c="'+i+'" aria-pressed="false"><b>'+h(c[0])+'</b>'+h(c[0]==='Безпека і стабільність'?'':'')+h(c[1].charAt(0).toUpperCase()+c[1].slice(1))+'</button>';}).join('')+'</div>'+
+   '<div class="cards">'+CARDS.map(function(c,i){return '<button class="card" type="button" data-c="'+i+'" aria-pressed="false" style="border-top:7px solid '+c[2]+'"><b>'+h(c[0])+'</b>'+h(c[1])+'</button>';}).join('')+'</div>'+
    '<div class="reveal" id="motWhyBox"><div class="field"><label for="f_motWhy">Чому саме ці три зараз для мене важливі?</label><textarea id="f_motWhy" data-k="motWhy" rows="3" placeholder="Твоя нотатка (за бажанням)"></textarea></div></div>'+
    '<p class="note">'+h(NOTE_MOT)+'</p></section>');
 
@@ -405,10 +405,11 @@ function drawPages(){
       y+=14;
     }
   }
-  function chip(name,desc,sel){
+  function chip(name,desc,sel,col){
     var L=lines(desc,CW-58,400,12.5),hgt=16+L.length*17+12;ensure(hgt+4);
     ctx.fillStyle=sel?'#fff':'rgba(255,255,255,.07)';rr(M,y,CW,hgt,10);ctx.fill();
     ctx.strokeStyle=sel?'#3ea6ff':'rgba(160,140,255,.45)';ctx.lineWidth=sel?2:1;rr(M,y,CW,hgt,10);ctx.stroke();
+    ctx.save();rr(M,y,CW,hgt,10);ctx.clip();ctx.fillStyle=col;ctx.fillRect(M,y,6,hgt);ctx.restore();
     ctx.beginPath();ctx.arc(M+20,y+17,8,0,6.2832);ctx.lineWidth=2;ctx.strokeStyle=sel?'#7a4dff':'#9b7bff';if(sel){ctx.fillStyle='#7a4dff';ctx.fill();}ctx.stroke();
     if(sel){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M+16,y+17);ctx.lineTo(M+19,y+20);ctx.lineTo(M+25,y+13);ctx.stroke();}
     font(700,14);ctx.fillStyle=sel?'#1b1545':'#fff';ctx.fillText(name,M+40,y+7);
@@ -436,7 +437,7 @@ function drawPages(){
   ['ops','fin'].forEach(function(id){var c=SEC[id];h2(c.tag+': '+c.title);para(c.intro,{sz:12.5});c.fields.forEach(function(fl){qa(fl[1],fl[2],state.f[fl[0]]);});});
   h2('Відділ мотивації: мої три головні мотиватори');
   para('Що зараз допомагає мені хотіти діяти? Обрані картки позначено.',{sz:12.5});
-  CARDS.forEach(function(c,i){chip(c[0],c[1].charAt(0).toUpperCase()+c[1].slice(1),state.c.indexOf(i)>-1);});
+  CARDS.forEach(function(c,i){chip(c[0],c[1],state.c.indexOf(i)>-1,c[2]);});
   y+=6;qa('Чому саме ці три зараз для мене важливі?','',state.f.motWhy);
   para(NOTE_MOT,{sz:11.5,col:'#a49dd6'});
   h2('Сенс моєї роботи: зв’язок між дією та цінністю');
