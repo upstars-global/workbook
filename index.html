@@ -143,12 +143,12 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--blue);box-
   <button class="btn primary" id="btnPdf" type="button">Зберегти воркбук у PDF</button>
   <button class="btn ghost" id="btnClear" type="button">Очистити<span class="lbl-long"> відповіді</span></button>
 </header>
-
+ 
 <main>
   <div class="banner" id="storageWarn">Автозбереження в цьому браузері недоступне. Після закриття сторінки записи можуть зникнути, тому перед закриттям збережи воркбук у PDF.</div>
   <div id="screens"></div>
 </main>
-
+ 
 <nav class="bar" aria-label="Навігація воркбуком">
   <div class="bar-in">
     <button class="btn" id="btnPrev" type="button">← Назад</button>
@@ -159,7 +159,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--blue);box-
     <button class="btn primary" id="btnNext" type="button">Далі →</button>
   </div>
 </nav>
-
+ 
 <div class="modal" id="mToc" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
   <div class="modal-box"><h3 id="tocTitle">Зміст</h3><div id="tocList"></div>
   <button class="btn" type="button" data-close>Закрити</button></div>
@@ -174,9 +174,9 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--blue);box-
   <div id="pdfBody"><div class="spin"></div><p>Збираємо всі розділи й твої відповіді. Файл завантажиться автоматично.</p></div>
   <button class="btn" type="button" data-close id="pdfClose" style="display:none">Закрити</button></div>
 </div>
-
+ 
 <div id="pdfHost" aria-hidden="true"><div id="pdfRoot" class="pd"></div></div>
-
+ 
 <script>
 (function(){
 'use strict';
@@ -190,7 +190,7 @@ var ICON={
  heart:'<path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/>'
 };
 function svg(name,size){return '<svg width="'+(size||22)+'" height="'+(size||22)+'" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[name]+'</svg>';}
-
+ 
 var DEPTS=[
  {n:'Операційний центр',d:'увага, мислення, виконавчі функції та перехід до дії.',i:'gear'},
  {n:'Центр вхідних запитів',d:'повідомлення, прохання, переривання та перемикання уваги.',i:'chat'},
@@ -230,7 +230,7 @@ var FINALQ=['Що для мене зараз справді важливо і ч
 var THOUGHTS=['Мотивація може змінюватися.','Ресурси не безмежні.','Дисципліна — це організація дії та повернення до неї.','План має враховувати реальність.'];
 var CLOSING='Не потрібно бути однаково мотивованими й продуктивними щодня. Важливо розуміти, що з тобою відбувається, що тебе підтримує і який крок зараз справді можливий.';
 var NOTE_MOT='Це не тест і не оцінка особистості. Це коротка рефлексія, натхненна практиками роботи з мотивацією, зокрема Moving Motivators. Це адаптована добірка карток, а не повна офіційна модель.';
-
+ 
 /* Порядок екранів */
 var ORDER=[
  {id:'cover',toc:'Обкладинка'},{id:'map',toc:'Мапа внутрішньої компанії'},
@@ -242,7 +242,7 @@ var ORDER=[
  {id:'final',toc:'Мій підсумок',track:['finq1','finq2','finq3','final1']}
 ];
 var TRACKED=ORDER.filter(function(o){return o.track;});
-
+ 
 /* Стан і збереження */
 var state={f:{},c:[]};
 var canStore=true;
@@ -255,7 +255,7 @@ function save(){
 }
 function val(k){return (state.f[k]||'').trim();}
 function filled(o){return o.track.some(function(k){return val(k);})||(o.cards&&state.c.length>0);}
-
+ 
 /* Побудова екранів */
 function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function fieldHTML(f){
@@ -270,33 +270,33 @@ function build(){
    '<div class="panel"><p>Цей воркбук — твій особистий простір для нотаток і невеликих практичних вправ під час вебінару.</p><p>Тут можна фіксувати думки, помічати власні робочі звички, досліджувати джерела мотивації та планувати наступні кроки.</p><p>Не потрібно заповнювати все. Не потрібно ділитися відповідями. Обирай те, що зараз для тебе корисне.</p></div>'+
    '<div class="panel privacy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9b7bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><div><b>Твої відповіді залишаються приватними.</b><br>Вони нікуди не надсилаються і зберігаються лише в цьому браузері на цьому пристрої, щоб не зникнути при випадковому оновленні сторінки.</div></div>'+
    '<div class="actions"><button class="btn primary" type="button" data-go="1" style="font-size:16px;padding:13px 26px">Почати</button></div></section>');
-
+ 
   out.push('<section class="screen" data-id="map"><p class="eyebrow">Мапа</p><h2>Мапа внутрішньої компанії</h2><p class="lead">Шість департаментів Operation Motivation.</p><div class="dept-grid">'+
    DEPTS.map(function(d,i){return '<div class="dept"><div class="ic">'+svg(d.i)+'</div><span class="n">'+(i+1)+'</span><h3>'+h(d.n)+'</h3><p>'+h(d.d)+'</p></div>';}).join('')+
    '</div><p class="note">Це метафора для вебінару, а не наукова класифікація відділів мозку.</p></section>');
-
+ 
   function secHTML(id){var s=SEC[id];
     return '<section class="screen" data-id="'+id+'"><p class="eyebrow">'+h(s.tag)+'</p><h2>'+h(s.title)+'</h2><p class="lead">'+h(s.intro)+'</p>'+
      (s.example?'<div class="example"><b>Приклад:</b> «'+h(s.example)+'»</div>':'')+
      s.fields.map(fieldHTML).join('')+(s.note?'<p class="note">'+h(s.note)+'</p>':'')+'</section>';}
   out.push(secHTML('ops'));out.push(secHTML('fin'));
-
+ 
   out.push('<section class="screen" data-id="mot"><p class="eyebrow">Відділ мотивації та залученості</p><h2>Що зараз допомагає мені хотіти діяти?</h2>'+
    '<p class="lead">Перед тобою десять карток із можливими джерелами мотивації. Обери три, які зараз найбільше впливають на твою залученість у роботу.</p>'+
    '<span class="counter" id="cnt" aria-live="polite">Обрано 0/3</span><p class="msg" id="motMsg" aria-live="polite"></p>'+
    '<div class="cards">'+CARDS.map(function(c,i){return '<button class="card" type="button" data-c="'+i+'" aria-pressed="false" style="border-top:7px solid '+c[2]+'"><b>'+h(c[0])+'</b>'+h(c[1])+'</button>';}).join('')+'</div>'+
    '<div class="reveal" id="motWhyBox"><div class="field"><label for="f_motWhy">Чому саме ці три зараз для мене важливі?</label><textarea id="f_motWhy" data-k="motWhy" rows="3" placeholder="Твоя нотатка (за бажанням)"></textarea></div></div>'+
    '<p class="note">'+h(NOTE_MOT)+'</p></section>');
-
+ 
   out.push('<section class="screen" data-id="mean"><p class="eyebrow">Сенс моєї роботи</p><h2>Побачити зв’язок між дією та цінністю.</h2><p class="lead">Іноді мотивацію підтримує розуміння, кому і для чого потрібна наша робота.</p>'+
    '<div class="field"><label for="f_mean1">Моя робота над…</label><textarea id="f_mean1" data-k="mean1" rows="2" placeholder="наприклад: оновленням процесу"></textarea></div>'+
    '<div class="field"><label for="f_mean2">…допомагає…</label><textarea id="f_mean2" data-k="mean2" rows="2" placeholder="наприклад: колегам швидше знаходити потрібну інформацію"></textarea></div>'+
    '<div class="field"><label for="f_mean3">…щоб…</label><textarea id="f_mean3" data-k="mean3" rows="2" placeholder="наприклад: їм було простіше виконувати свої задачі"></textarea></div>'+
    '<div class="sentence" id="sentence" aria-live="polite"></div>'+
    '<div class="example" style="margin-top:16px"><b>Приклад:</b> «Моя робота над оновленням процесу допомагає колегам швидше знаходити потрібну інформацію, щоб їм було простіше виконувати свої задачі».</div></section>');
-
+ 
   out.push(secHTML('plan'));
-
+ 
   out.push('<section class="screen" data-id="final"><p class="eyebrow">Фінальна сторінка</p><h2>Моя Operation Motivation: що я забираю із собою?</h2>'+
    FINALQ.map(function(q,i){return fieldHTML(['finq'+(i+1),(i+1)+'. '+q]);}).join('')+
    '<div class="field"><label for="f_final1">Одна думка, яку я хочу забрати із собою:</label><textarea id="f_final1" data-k="final1" rows="4" placeholder="Твоя думка (за бажанням)"></textarea></div>'+
@@ -304,7 +304,7 @@ function build(){
    '<div class="actions"><button class="btn primary" type="button" id="btnPdf2" style="font-size:16px;padding:13px 26px">Зберегти воркбук у PDF</button><button class="btn" type="button" data-go="0">Повернутися на початок</button></div></section>');
   document.getElementById('screens').innerHTML=out.join('');
 }
-
+ 
 /* Навігація */
 var cur=0;
 function show(i,noscroll){
@@ -318,7 +318,7 @@ function show(i,noscroll){
   Array.prototype.forEach.call(on.querySelectorAll('textarea'),autosize);
 }
 function autosize(t){t.style.height='auto';t.style.height=Math.max(52,t.scrollHeight+2)+'px';}
-
+ 
 /* Оновлення UI зі стану */
 function sentenceHTML(){
   var a=val('mean1'),b=val('mean2'),c=val('mean3');
@@ -340,11 +340,11 @@ function refresh(){
   document.getElementById('progText').textContent='Заповнено '+d+' з '+TRACKED.length+' розділів · усе за бажанням';
   document.getElementById('progBar').style.width=(d/TRACKED.length*100)+'%';
 }
-
+ 
 /* PDF */
 function openM(id){document.getElementById(id).classList.add('on');}
 function closeM(id){document.getElementById(id).classList.remove('on');}
-
+ 
 /* ===== PDF: збірка без бібліотек і без вікна друку ===== */
 function drawPages(){
   var W=794,H=1123,S=2,M=44,CW=W-2*M,LH=1.45,pages=[],cv,ctx,y;
@@ -489,7 +489,7 @@ function savePdf(){
     setPdfBtns('✓ PDF збережено',false);setTimeout(function(){setPdfBtns('',false);},2500);
   }).catch(function(){setPdfBtns('Не вдалося зберегти PDF',false);setTimeout(function(){setPdfBtns('',false);},3000);}).then(function(){pdfBusy=false;});
 }
-
+ 
 /* Події */
 function init(){
   load();build();
@@ -542,3 +542,4 @@ init();
 </script>
 </body>
 </html>
+ 
