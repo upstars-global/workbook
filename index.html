@@ -246,8 +246,17 @@ var TRACKED=ORDER.filter(function(o){return o.track;});
 /* Стан і збереження */
 var state={f:{},c:[]};
 var canStore=true;
-function load(){try{var r=localStorage.getItem(KEY);if(r){var s=JSON.parse(r);if(s&&s.f)state={f:s.f||{},c:s.c||[]};}}catch(e){canStore=false;}
- try{localStorage.setItem(KEY+'_t','1');localStorage.removeItem(KEY+'_t');}catch(e){canStore=false;}}
+function load(){
+  try{
+    var r=localStorage.getItem(KEY);
+    if(r){try{
+      var s=JSON.parse(r);
+      if(s&&s.f&&typeof s.f==='object'&&!Array.isArray(s.f)){Object.keys(s.f).forEach(function(k){if(typeof s.f[k]==='string')state.f[k]=s.f[k];});}
+      if(s&&Array.isArray(s.c)){state.c=s.c.filter(function(n,i,a){return typeof n==='number'&&n>=0&&n<CARDS.length&&a.indexOf(n)===i;}).slice(0,3);}
+    }catch(e){}}
+  }catch(e){canStore=false;}
+  try{localStorage.setItem(KEY+'_t','1');localStorage.removeItem(KEY+'_t');}catch(e){canStore=false;}
+}
 var saveT;
 function save(){
   if(!canStore){return;}
@@ -537,7 +546,11 @@ function init(){
   ORDER.forEach(function(o,i){if(o.id===hs)start=i;});
   refresh();show(start,true);
 }
-init();
+try{init();}catch(err){
+  try{localStorage.removeItem(KEY);}catch(e){}
+  if(window.name!=='om_retry'){window.name='om_retry';location.reload();}
+  else{var sc=document.querySelector('.screen');if(sc)sc.classList.add('on');}
+}
 })();
 </script>
 </body>
